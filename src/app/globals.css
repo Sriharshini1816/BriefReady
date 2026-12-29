@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --background: #f9f8fc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f1fb;
+  --secondary-foreground: #1e1b4b;
+  --muted: #f4f3f9;
+  --muted-foreground: #52607a;
+  --accent: #ede9fe;
+  --accent-foreground: #3730a3;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e4e2f0;
+  --input: #d9d6ea;
+  --ring: #6366f1;
+  --radius: 0.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes quotePulse {
+  0% {
+    background-color: #fde68a;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    background-color: #fef08a;
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.2);
+  }
+  100% {
+    background-color: #fef3c7;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+  }
+}
+
+.quote-highlight-active {
+  background-color: #fef3c7;
+  color: #0f172a;
+  border-radius: 0.25rem;
+  padding: 0.08rem 0.22rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: quotePulse 1.1s ease-out 1;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+}
+
+.quote-highlight-vague {
+  background-color: #ede9fe;
+  color: #3730a3;
+  border-bottom: 2px dotted #7c3aed;
+  border-radius: 0.15rem;
+  padding: 0 0.15rem;
+}
